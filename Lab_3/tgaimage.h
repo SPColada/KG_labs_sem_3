@@ -40,7 +40,6 @@ struct TGAColor {
         bgra[0] = v;
     }
 
-
     TGAColor(const unsigned char *p, unsigned char bpp) : bgra(), bytespp(bpp) {
         for (int i=0; i<(int)bpp; i++) {
             bgra[i] = p[i];
@@ -55,7 +54,7 @@ struct TGAColor {
     TGAColor operator *(float intensity) const {
         TGAColor res = *this;
         intensity = (intensity>1.f?1.f:(intensity<0.f?0.f:intensity));
-        for (int i=0; i<4; i++) res.bgra[i] = (unsigned char)(bgra[i] * intensity);
+        for (int i=0; i<4; i++) res.bgra[i] = bgra[i]*intensity;
         return res;
     }
 };
@@ -94,4 +93,4 @@ public:
     void clear();
 };
 
-#endif
+#endif //__IMAGE_H__

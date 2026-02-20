@@ -53,7 +53,6 @@ XMVECTOR MathHelper::RandHemisphereUnitVec3(XMVECTOR n)
 		if( XMVector3Greater( XMVector3LengthSq(v), One) )
 			continue;
 
-		// Ignore points in the bottom hemisphere.
 		if( XMVector3Less( XMVector3Dot(n, v), Zero ) )
 			continue;
 

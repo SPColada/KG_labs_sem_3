@@ -21,3 +21,4 @@ clean:
 	-rm -f $(TARGET)
 	-rm -f *.tga
 
+.PHONY: all clean

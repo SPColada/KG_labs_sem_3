@@ -1,28 +1,23 @@
 {
+    "version": "2.0.0",
     "tasks": [
         {
-            "type": "cppbuild",
-            "label": "C/C++: cl.exe сборка активного файла",
+            "label": "build",
+            "type": "shell",
             "command": "cl.exe",
             "args": [
                 "/Zi",
                 "/EHsc",
                 "/nologo",
-                "/Fe${fileDirname}\\${fileBasenameNoExtension}.exe",
-                "${file}"
+                "/Fe:main.exe",
+                "main.cpp",
+                "tgaimage.cpp",
+                "model.cpp",
+                "our_gl.cpp",
+                "geometry.cpp"
             ],
-            "options": {
-                "cwd": "${fileDirname}"
-            },
-            "problemMatcher": [
-                "$msCompile"
-            ],
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            },
-            "detail": "Задача создана отладчиком."
+            "group": "build",
+            "problemMatcher": ["$msCompile"]
         }
-    ],
-    "version": "2.0.0"
+    ]
 }
